@@ -1,0 +1,15 @@
+<!-- app/views/mfa_mailer/send_mfa_code.text.erb -->
+Your Verification Code
+
+Hello <%= @user.first_name || @user.email %>,
+
+You requested a verification code for your Online Store account.
+
+VERIFICATION CODE: <%= @code %>
+
+This code will expire in <%= @expires_in %> minutes.
+
+If you didn't request this code, please ignore this email or contact support if you have concerns.
+
+Thank you,
+The Online Store Team

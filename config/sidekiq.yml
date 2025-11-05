@@ -1,0 +1,10 @@
+# config/sidekiq.yml
+:verbose: true
+:concurrency: 5
+:queues:
+  - default
+  - mailers
+:timeout: 25
+:max_retries: 3
+:pidfile: ./tmp/pids/sidekiq.pid
+:logfile: ./log/sidekiq.log

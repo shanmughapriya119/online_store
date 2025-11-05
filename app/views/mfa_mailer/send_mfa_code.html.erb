@@ -1,0 +1,26 @@
+<!-- app/views/mfa_mailer/send_mfa_code.html.erb -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  </head>
+  <body>
+    <h1>Your Verification Code</h1>
+    
+    <p>Hello <%= @user.first_name || @user.email %>,</p>
+    
+    <p>You requested a verification code for your Online Store account.</p>
+    
+    <div style="background: #f4f4f4; padding: 20px; text-align: center; margin: 20px 0;">
+      <h2 style="margin: 0; font-size: 32px; letter-spacing: 5px;">
+        <%= @code %>
+      </h2>
+    </div>
+    
+    <p><strong>This code will expire in <%= @expires_in %> minutes.</strong></p>
+    
+    <p>If you didn't request this code, please ignore this email or contact support if you have concerns.</p>
+    
+    <p>Thank you,<br>The Online Store Team</p>
+  </body>
+</html>

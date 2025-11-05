@@ -1,0 +1,84 @@
+<!-- app/views/products/index.html.erb -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <!-- Hero Section -->
+  <div class="text-center mb-12">
+    <h1 class="text-5xl font-bold text-gray-900 mb-4">
+      Discover Amazing Products
+    </h1>
+    <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+      Explore our curated collection of premium products. Quality guaranteed with secure shopping experience.
+    </p>
+  </div>
+
+  <!-- Products Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+    <% @products.each do |product| %>
+      <div class="bg-white rounded-2xl shadow-lg hover-lift overflow-hidden border border-gray-100">
+        <!-- Product Image -->
+        <div class="relative h-48 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
+          <% if product.image_url.present? %>
+            <img src="<%= product.image_url %>" alt="<%= product.name %>" class="w-full h-full object-cover">
+          <% else %>
+            <i class="fas fa-image text-gray-400 text-4xl"></i>
+          <% end %>
+          <% if product.stock_quantity == 0 %>
+            <div class="absolute inset-0 bg-red-500 bg-opacity-90 flex items-center justify-center">
+              <span class="text-white font-bold text-lg">Out of Stock</span>
+            </div>
+          <% end %>
+        </div>
+
+        <!-- Product Info -->
+        <div class="p-6">
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <%= product.name %>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+            <%= product.description %>
+          </p>
+          
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-2xl font-bold text-green-600">
+              $<%= number_with_precision(product.price, precision: 2) %>
+            </span>
+            <span class="text-sm text-gray-500">
+              <%= product.stock_quantity %> in stock
+            </span>
+          </div>
+
+          <!-- Add to Cart Button -->
+          <% if user_signed_in? %>
+            <%= form_with url: cart_items_path, method: :post, class: "space-y-3" do |form| %>
+              <%= form.hidden_field :product_id, value: product.id %>
+              <div class="flex items-center space-x-3">
+                <%= form.number_field :quantity, 
+                      value: 1, 
+                      min: 1, 
+                      max: product.stock_quantity,
+                      class: "w-20 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" %>
+                <%= form.submit "Add to Cart", 
+                      class: "flex-1 bg-gradient-to-r from-purple-600 to-blue-500 text-white px-4 py-2 rounded-lg hover:shadow-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2",
+                      disabled: product.stock_quantity == 0 %>
+              </div>
+            <% end %>
+          <% else %>
+            <%= link_to new_user_session_path, 
+                  class: "w-full bg-gradient-to-r from-purple-600 to-blue-500 text-white px-4 py-3 rounded-lg hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-2" do %>
+              <i class="fas fa-lock"></i>
+              <span>Sign In to Purchase</span>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Empty State -->
+  <% if @products.empty? %>
+    <div class="text-center py-12">
+      <i class="fas fa-inbox text-gray-400 text-6xl mb-4"></i>
+      <h3 class="text-2xl font-bold text-gray-900 mb-2">No Products Available</h3>
+      <p class="text-gray-600">Check back later for new products.</p>
+    </div>
+  <% end %>
+</div>
