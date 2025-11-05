@@ -331,7 +331,8 @@ GEM
       erb
       psych (>= 4.0.0)
       tsort
-    redis (4.8.1)
+    redis (5.4.1)
+      redis-client (>= 0.22.0)
     redis-client (0.26.1)
       connection_pool
     regexp_parser (2.11.3)
@@ -486,7 +487,7 @@ DEPENDENCIES
   propshaft
   puma (>= 5.0)
   rails (~> 8.1.0)
-  redis (~> 4.0)
+  redis (~> 5.4)
   rubocop
   rubocop-rails-omakase
   sidekiq
